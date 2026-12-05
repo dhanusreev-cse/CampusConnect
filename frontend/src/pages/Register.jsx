@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { Link, useNavigate } from 'react-router-dom';
 
 function Register() {
@@ -17,42 +17,69 @@ function Register() {
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value
+    }));
+  };
+
+  const formatErrors = (data) => {
+    if (typeof data === 'string') {
+      return data;
+    }
+
+    if (Array.isArray(data)) {
+      return data.map(formatErrors).join(', ');
+    }
+
+    if (data && typeof data === 'object') {
+      return Object.entries(data)
+        .map(([field, value]) => {
+          return `${field}: ${formatErrors(value)}`;
+        })
+        .join(' | ');
+    }
+
+    return String(data);
   };
 
   const handleRegister = async (e) => {
     e.preventDefault();
+
     setMessage('');
     setError('');
     setLoading(true);
 
     try {
-      await axios.post(
-        '/api/users/register/',
-        formData
+      await api.post('/api/users/register/', formData);
+
+      setMessage(
+        'Account created successfully! Redirecting to login...'
       );
 
-      setMessage('Account created successfully! Redirecting to login...');
+      setFormData({
+        username: '',
+        email: '',
+        password: ''
+      });
 
       setTimeout(() => {
         navigate('/login');
       }, 1500);
 
     } catch (err) {
-      const data = err.response?.data;
+      console.error('Registration error:', err.response?.data || err);
 
-      setError(
-        data
-          ? Object.entries(data)
-              .map(([field, errors]) =>
-                `${field}: ${Array.isArray(errors) ? errors.join(', ') : errors}`
-              )
-              .join(' | ')
-          : 'Unable to connect to the server. Please try again.'
-      );
+      if (err.response?.data) {
+        setError(formatErrors(err.response.data));
+      } else {
+        setError(
+          'Unable to connect to the server. Please try again.'
+        );
+      }
+
     } finally {
       setLoading(false);
     }
@@ -61,17 +88,25 @@ function Register() {
   return (
     <div className="container py-5">
       <div className="row justify-content-center">
-        <div className="col-md-5">
+        <div className="col-md-6 col-lg-5">
           <div className="card shadow p-4">
-            <h2 className="text-center mb-4">Student Registration</h2>
+
+            <h2 className="text-center mb-4">
+              Student Registration
+            </h2>
 
             <form onSubmit={handleRegister}>
+
               <div className="mb-3">
-                <label className="form-label">Username</label>
+                <label className="form-label">
+                  Username
+                </label>
+
                 <input
                   type="text"
                   name="username"
                   className="form-control"
+                  placeholder="Enter your username"
                   value={formData.username}
                   onChange={handleChange}
                   required
@@ -79,11 +114,15 @@ function Register() {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Email</label>
+                <label className="form-label">
+                  Email
+                </label>
+
                 <input
                   type="email"
                   name="email"
                   className="form-control"
+                  placeholder="Enter your email"
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -91,11 +130,15 @@ function Register() {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Password</label>
+                <label className="form-label">
+                  Password
+                </label>
+
                 <input
                   type="password"
                   name="password"
                   className="form-control"
+                  placeholder="Create a password"
                   value={formData.password}
                   onChange={handleChange}
                   minLength={8}
@@ -103,21 +146,37 @@ function Register() {
                 />
               </div>
 
-              {message && <p className="text-success">{message}</p>}
-              {error && <p className="text-danger">{error}</p>}
+              {message && (
+                <p className="text-success">
+                  {message}
+                </p>
+              )}
+
+              {error && (
+                <p className="text-danger">
+                  {error}
+                </p>
+              )}
 
               <button
                 type="submit"
                 className="btn btn-primary w-100"
                 disabled={loading}
               >
-                {loading ? 'Creating Account...' : 'Create Account'}
+                {loading
+                  ? 'Creating Account...'
+                  : 'Create Account'}
               </button>
+
             </form>
 
             <p className="text-center mt-3">
-              Already registered? <Link to="/login">Login</Link>
+              Already registered?{' '}
+              <Link to="/login">
+                Login
+              </Link>
             </p>
+
           </div>
         </div>
       </div>
@@ -126,4 +185,3 @@ function Register() {
 }
 
 export default Register;
-
