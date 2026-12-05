@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-0)4cs++&f^0s55=*q#kmdhmvm6ed*x)ine#t6b2#!)uq=omsft
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'campusconnect-pcoi.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # Application definition
