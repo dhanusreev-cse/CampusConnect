@@ -1,0 +1,344 @@
+
+/* ==============================
+   GENERAL PAGE STYLING
+============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f6f8 !important;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #292d32;
+  min-width: 320px;
+}
+
+#root {
+  max-width: none;
+}
+
+/* ==============================
+   UNIFORM BACKGROUND
+============================== */
+
+section,
+.container,
+.container-fluid,
+.hero-section,
+.card,
+.card-body {
+  background-color: #f5f6f8 !important;
+}
+
+/* ==============================
+   HEADINGS
+============================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #23364d;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.container,
+.container-fluid {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navbar {
+  background-color: #23364d !important;
+  padding: 14px 25px;
+}
+
+.navbar-brand {
+  color: white !important;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.navbar .nav-link {
+  color: #e8edf3 !important;
+  margin: 0 7px;
+}
+
+.navbar .nav-link:hover {
+  color: white !important;
+}
+
+/* ==============================
+   CARDS
+============================== */
+
+.card {
+  border: 1px solid #dce1e7;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.09);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-title {
+  color: #23364d;
+  font-weight: 600;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn {
+  border-radius: 5px;
+  padding: 9px 17px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: #294b70;
+  border-color: #294b70;
+}
+
+.btn-primary:hover {
+  background-color: #1d3855;
+  border-color: #1d3855;
+}
+
+.btn-success {
+  background-color: #32805b;
+  border-color: #32805b;
+}
+
+.btn-danger {
+  background-color: #bd4b4b;
+  border-color: #bd4b4b;
+}
+
+/* NAVY BLUE HOMEPAGE BUTTONS */
+
+.btn-teal {
+  display: inline-block;
+  background-color: #23364d !important;
+  border: 1px solid #23364d !important;
+  color: white !important;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-teal:hover {
+  background-color: #1b293b !important;
+  border-color: #1b293b !important;
+  color: white !important;
+}
+
+/* ==============================
+   FORM FIELDS
+============================== */
+
+.form-control,
+.form-select {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #557da5;
+  box-shadow: 0 0 0 0.15rem rgba(41, 75, 112, 0.12);
+}
+
+/* ==============================
+   BADGES
+============================== */
+
+.badge {
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==============================
+   ITEM IMAGES
+============================== */
+
+.card-img-top {
+  background-color: #f0f2f5;
+  border-radius: 7px 7px 0 0;
+}
+
+/* ==============================
+   ALERTS
+============================== */
+
+.alert {
+  border-radius: 6px;
+  padding: 13px 16px;
+}
+
+/* ==============================
+   TABLES
+============================== */
+
+.table {
+  background-color: #f5f6f8;
+}
+
+.table th {
+  color: #23364d;
+  font-weight: 600;
+}
+
+/* ==============================
+   LINKS
+============================== */
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* ==============================
+   CHAT AREA
+============================== */
+
+.chat-container {
+  background-color: #f5f6f8;
+  border: 1px solid #dce1e7;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.chat-messages {
+  background-color: #f5f6f8;
+  border-radius: 7px;
+}
+
+/* ==============================
+   HOMEPAGE HERO
+============================== */
+
+.hero-section {
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero-section h1 {
+  font-size: 42px;
+  font-weight: 600;
+  color: #23364d;
+  margin-bottom: 12px;
+}
+
+.hero-section h2 {
+  font-size: 25px;
+  color: #23364d;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.hero-section p {
+  font-size: 17px;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto 25px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+  background-color: #23364d !important;
+  color: white;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 25px;
+  }
+
+  .container-fluid {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .hero-section {
+    padding: 45px 15px;
+  }
+
+  .hero-section h1 {
+    font-size: 30px;
+  }
+
+  .hero-section h2 {
+    font-size: 21px;
+  }
+}
+/* Homepage layout */
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-content {
+  flex: 1;
+}
+
+.home-page footer {
+  margin-top: auto;
+  width: 100%;
+  flex-shrink: 0;
+}

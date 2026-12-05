@@ -1,0 +1,190 @@
+
+/* CampusConnect - Main Stylesheet */
+
+:root {
+  --accent: #287C78;
+  --accent-dark: #206561;
+  --heading: #26384f;
+  --background: #f5f6f8;
+  --border: #dce1e7;
+}
+
+/* Basic layout */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: #30343b;
+}
+
+#root {
+  max-width: none;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+/* Homepage */
+.hero-section {
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero-section h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero-section h2 {
+  color: var(--heading);
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.hero-section p {
+  color: #666;
+  font-size: 17px;
+  max-width: 700px;
+  margin: 0 auto 25px;
+}
+
+/* Teal buttons */
+.btn-teal {
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  color: white;
+  border-radius: 5px;
+  padding: 10px 20px;
+}
+
+.btn-teal:hover {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: white;
+}
+
+/* Navigation */
+.navbar {
+  background-color: var(--heading) !important;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+/* Cards */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-title {
+  color: var(--heading);
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.15rem rgba(40, 124, 120, 0.15);
+}
+
+/* Item images */
+.card-img-top {
+  background: #f0f2f5;
+}
+
+/* Chat */
+.message-row {
+  display: flex;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.message-row.sent {
+  justify-content: flex-end;
+}
+
+.message-row.received {
+  justify-content: flex-start;
+}
+
+.message-item {
+  max-width: 75%;
+}
+
+.message-row.sent .message-item {
+  text-align: right;
+}
+
+.message-row.received .message-item {
+  text-align: left;
+}
+
+.message-row.sent .message-bubble {
+  background: #dcefeb;
+  color: #244b48;
+}
+
+.message-row.received .message-bubble {
+  background: #eeeeee;
+  color: #30343b;
+}
+
+/* Footer */
+footer {
+  background: var(--heading);
+  color: white;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 45px 15px;
+  }
+
+  .hero-section h1 {
+    font-size: 29px;
+  }
+
+  .hero-section h2 {
+    font-size: 21px;
+  }
+
+  .message-item {
+    max-width: 90%;
+  }
+}
